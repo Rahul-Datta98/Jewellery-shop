@@ -160,7 +160,7 @@ export function ScrollReveal({
     }
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight + 60) {
       setVisible(true);
       return;
     }
@@ -174,7 +174,7 @@ export function ScrollReveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' },
     );
 
     observer.observe(node);
@@ -219,7 +219,13 @@ export function InteractivePanel({
     el.style.setProperty('--mx', `${x.toFixed(1)}px`);
     el.style.setProperty('--my', `${y.toFixed(1)}px`);
 
-    if (tilt && rect.width > 0 && rect.height > 0) {
+    if (
+      tilt &&
+      rect.width > 0 &&
+      rect.height > 0 &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover)').matches
+    ) {
       const px = (x / rect.width - 0.5) * 2;
       const py = (y / rect.height - 0.5) * 2;
       const rotateY = (px * maxTilt).toFixed(2);

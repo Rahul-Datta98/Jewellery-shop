@@ -49,7 +49,7 @@
   background-color: #080706;
   background-image:
     radial-gradient(ellipse 68% 72% at 50% 45%, rgba(8, 7, 6, 0.56) 0%, rgba(8, 7, 6, 0.22) 100%),
-    url("/src/assets/images/indian_jali_obsidian_gold_1796588326931.jpg");
+    url("/images/indian_jali_obsidian_gold_1796588326931.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -58,7 +58,7 @@
   background-color: #080706;
   background-image:
     linear-gradient(180deg, rgba(8, 7, 6, 0.68) 0%, rgba(8, 7, 6, 0.76) 100%),
-    url("/src/assets/images/indian_jali_obsidian_gold_1796588326931.jpg");
+    url("/images/indian_jali_obsidian_gold_1796588326931.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -67,11 +67,17 @@
   background-color: #fcf8f2;
   background-image:
     radial-gradient(ellipse 74% 68% at 50% 45%, rgba(255, 253, 249, 0.72) 0%, rgba(252, 247, 239, 0.34) 100%),
-    url("/src/assets/images/indian_filigree_ivory_canvas_1796588327045.jpg");
+    url("/images/indian_filigree_ivory_canvas_1796588327045.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .indian-art-ivory-bg {
+    background-attachment: scroll;
+  }
 }
 
 .indian-gold-hairline {

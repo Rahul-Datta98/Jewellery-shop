@@ -1,14 +1,14 @@
 import { Customer, HeroSlide, Order, Product } from '../types/store';
 
 export const ASSET_IMAGES = {
-  heroFloralRings: '/src/assets/images/hero_floral_diamond_rings_1796586383306.jpg',
-  bannerGoldEarrings: '/src/assets/images/banner_gold_earrings_1796586384958.jpg',
-  solitaireRing: '/src/assets/images/product_solitaire_ring_1796586385383.jpg',
-  heartStuds: '/src/assets/images/product_heart_studs_1796586386165.jpg',
-  chandelierEarrings: '/src/assets/images/product_chandelier_earrings_1796586386855.jpg',
-  diamondBangles: '/src/assets/images/product_diamond_bangles_1796586387685.jpg',
-  indianObsidianArt: '/src/assets/images/indian_jali_obsidian_gold_1796588326931.jpg',
-  indianIvoryArt: '/src/assets/images/indian_filigree_ivory_canvas_1796588327045.jpg',
+  heroFloralRings: '/images/hero_floral_diamond_rings_1796586383306.jpg',
+  bannerGoldEarrings: '/images/banner_gold_earrings_1796586384958.jpg',
+  solitaireRing: '/images/product_solitaire_ring_1796586385383.jpg',
+  heartStuds: '/images/product_heart_studs_1796586386165.jpg',
+  chandelierEarrings: '/images/product_chandelier_earrings_1796586386855.jpg',
+  diamondBangles: '/images/product_diamond_bangles_1796586387685.jpg',
+  indianObsidianArt: '/images/indian_jali_obsidian_gold_1796588326931.jpg',
+  indianIvoryArt: '/images/indian_filigree_ivory_canvas_1796588327045.jpg',
 } as const;
 
 export const HERO_SLIDES: HeroSlide[] = [

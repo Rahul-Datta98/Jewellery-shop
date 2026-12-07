@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, ExternalLink, MessageCircle, X } from 'lucide-react';
 import { ContactInquiry } from '../types/store';
+import { STORE_ORIGIN } from '../utils/delivery';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -22,11 +23,16 @@ export function ContactModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -107,8 +113,8 @@ export function ContactModal({
               Schedule a Private Consultation
             </h2>
             <p className="mt-1.5 text-sm text-neutral-600">
-              Speak directly with our Fifth Avenue gemologists regarding custom sizing, GIA loose
-              diamonds, or private salon viewings.
+              Speak directly with our Mumbai (Zaveri Bazaar) &amp; Jaipur gemologists regarding
+              custom sizing, BIS-hallmarked gold, GIA diamonds, or private salon viewings.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -183,6 +189,17 @@ export function ContactModal({
               >
                 Send Consultation Request
               </button>
+
+              <a
+                href={`https://wa.me/${STORE_ORIGIN.whatsappNumber}?text=${encodeURIComponent('Hello Solid Jewellery Salon, I would like to request a WhatsApp quotation or private viewing.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-full border border-emerald-700/35 bg-[#F3FBF6] text-emerald-950 text-xs font-semibold hover:bg-[#15803D] hover:text-white transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Message Salon Directly on WhatsApp ({STORE_ORIGIN.whatsappDisplay})</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </form>
           </>
         )}

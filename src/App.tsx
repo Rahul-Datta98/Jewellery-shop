@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import {
   INITIAL_CUSTOMERS,
   INITIAL_ORDERS,
@@ -21,17 +21,26 @@ import { classifyDeliveryZone, generateTrackingNumber } from './utils/delivery';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HomeShowcase } from './components/HomeShowcase';
-import { StoreGallery } from './components/StoreGallery';
-import { DeliveryTrackerView } from './components/DeliveryTrackerView';
-import { DashboardView } from './components/DashboardView';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { ContactModal } from './components/ContactModal';
 import { Footer } from './components/Footer';
 import { ScrollToTopGlassDrop } from './components/MotionEffects';
 
+const StoreGallery = lazy(() =>
+  import('./components/StoreGallery').then((m) => ({ default: m.StoreGallery })),
+);
+const DeliveryTrackerView = lazy(() =>
+  import('./components/DeliveryTrackerView').then((m) => ({
+    default: m.DeliveryTrackerView,
+  })),
+);
+const DashboardView = lazy(() =>
+  import('./components/DashboardView').then((m) => ({ default: m.DashboardView })),
+);
+
 const STORAGE_KEYS = {
-  products: 'sj_products_v2',
+  products: 'sj_products_v3',
   customers: 'sj_customers_v2',
   orders: 'sj_orders_v3',
   cart: 'sj_cart_v2',
@@ -415,48 +424,59 @@ export default function App() {
           </div>
         )}
 
-        {activeView === 'gallery' && (
-          <div key="view-gallery" className="animate-view-enter">
-            <StoreGallery
-              products={products}
-              initialCategory={galleryCategory}
-              onCategoryChange={setGalleryCategory}
-              wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
-              onSelectProduct={(product) => setSelectedProduct(product)}
-              onQuickAdd={(product) => handleAddToCart(product)}
-            />
-          </div>
-        )}
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] flex items-center justify-center indian-art-ivory-bg">
+              <div className="text-center space-y-2">
+                <div className="w-8 h-8 mx-auto rounded-full border-2 border-[#DFBE7B] border-t-black animate-spin" />
+                <p className="font-serif text-sm text-neutral-600">Loading Solid Jewellery...</p>
+              </div>
+            </div>
+          }
+        >
+          {activeView === 'gallery' && (
+            <div key="view-gallery" className="animate-view-enter">
+              <StoreGallery
+                products={products}
+                initialCategory={galleryCategory}
+                onCategoryChange={setGalleryCategory}
+                wishlistIds={wishlistIds}
+                onToggleWishlist={handleToggleWishlist}
+                onSelectProduct={(product) => setSelectedProduct(product)}
+                onQuickAdd={(product) => handleAddToCart(product)}
+              />
+            </div>
+          )}
 
-        {activeView === 'tracking' && (
-          <div key="view-tracking" className="animate-view-enter">
-            <DeliveryTrackerView
-              orders={orders}
-              initialOrderId={trackedOrderId}
-              onExploreGallery={() => handleExploreCategory()}
-            />
-          </div>
-        )}
+          {activeView === 'tracking' && (
+            <div key="view-tracking" className="animate-view-enter">
+              <DeliveryTrackerView
+                orders={orders}
+                initialOrderId={trackedOrderId}
+                onExploreGallery={() => handleExploreCategory()}
+              />
+            </div>
+          )}
 
-        {activeView === 'dashboard' && (
-          <div key="view-dashboard" className="animate-view-enter">
-            <DashboardView
-              products={products}
-              customers={customers}
-              orders={orders}
-              inquiries={inquiries}
-              onAddCustomer={handleAddCustomer}
-              onUpdateCustomer={handleUpdateCustomer}
-              onDeleteCustomer={handleDeleteCustomer}
-              onUpdateOrderStatus={handleUpdateOrderStatus}
-              onAdjustStock={handleAdjustStock}
-              onAddProduct={handleAddProduct}
-              onTrackOrder={handleTrackOrder}
-              onReturnToStore={() => handleNavigate('home')}
-            />
-          </div>
-        )}
+          {activeView === 'dashboard' && (
+            <div key="view-dashboard" className="animate-view-enter">
+              <DashboardView
+                products={products}
+                customers={customers}
+                orders={orders}
+                inquiries={inquiries}
+                onAddCustomer={handleAddCustomer}
+                onUpdateCustomer={handleUpdateCustomer}
+                onDeleteCustomer={handleDeleteCustomer}
+                onUpdateOrderStatus={handleUpdateOrderStatus}
+                onAdjustStock={handleAdjustStock}
+                onAddProduct={handleAddProduct}
+                onTrackOrder={handleTrackOrder}
+                onReturnToStore={() => handleNavigate('home')}
+              />
+            </div>
+          )}
+        </Suspense>
       </main>
 
       <Footer

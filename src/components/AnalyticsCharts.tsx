@@ -276,24 +276,30 @@ export function AnalyticsCharts({
             Share of merchandise value across signature jewelry categories.
           </p>
           <div className="mt-5 space-y-4">
-            {analytics.categoryBreakdown.map((item) => (
-              <div key={item.category} className="group">
-                <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-medium text-neutral-900 group-hover:text-[#9A5E3B] transition-colors">
-                    {item.category}
-                  </span>
-                  <span className="font-mono tabular-nums text-neutral-600">
-                    {formatCurrency(item.revenue)} · {item.share}%
-                  </span>
+            {analytics.categoryBreakdown.length === 0 ? (
+              <p className="text-xs text-neutral-500 py-4">
+                No active orders in this timeframe yet.
+              </p>
+            ) : (
+              analytics.categoryBreakdown.map((item) => (
+                <div key={item.category} className="group">
+                  <div className="flex items-center justify-between text-xs mb-1.5">
+                    <span className="font-medium text-neutral-900 group-hover:text-[#9A5E3B] transition-colors">
+                      {item.category}
+                    </span>
+                    <span className="font-mono tabular-nums text-neutral-600">
+                      {formatCurrency(item.revenue)} · {item.share}%
+                    </span>
+                  </div>
+                  <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-neutral-900 group-hover:bg-[#C88A65] rounded-full transition-all duration-300"
+                      style={{ width: `${Math.max(item.share, 4)}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-neutral-900 group-hover:bg-[#C88A65] rounded-full transition-all duration-300"
-                    style={{ width: `${Math.max(item.share, 4)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </InteractivePanel>
 

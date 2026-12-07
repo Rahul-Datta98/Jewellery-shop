@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -124,6 +124,30 @@ export function CartCheckoutDrawer({
     () => (confirmedOrder ? buildOrderTrackingDetails(confirmedOrder) : null),
     [confirmedOrder],
   );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (step === 'confirmed') {
+          setStep('bag');
+          setConfirmedOrder(null);
+          setAppliedPromo('');
+          setPromoInput('');
+          setPromoLabel('');
+        }
+        setShowBagQuote(false);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, step, onClose]);
 
   if (!isOpen) return null;
 
