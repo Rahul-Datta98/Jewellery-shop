@@ -1,0 +1,6 @@
+{
+  "name": "Solid Jewellery",
+  "description": "Minimalist luxury fine jewelry storefront, curated store gallery with secure payment gateways, and responsive client & analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
